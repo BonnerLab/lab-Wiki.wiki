@@ -1,4 +1,4 @@
-Please refer to [this document](https://livejohnshopkins-my.sharepoint.com/:b:/g/personal/avalenz1_jh_edu/EYllL5VfJY5MsatjYepfH4UBXJ6F7QYwhvgAII4tVsLYwQ?e=nJVqQo) for information about getting started scanning at Kennedy Krieger.
+Please refer to [this document](https://livejohnshopkins-my.sharepoint.com/:b:/g/personal/avalenz1_jh_edu/EYiTykDYeoBKlD0Sm4AaS_sBkJJ1bpFXfQ-SlIXhE_w7Xw?e=CggjNp) for information about getting started scanning at Kennedy Krieger.
 
 Look here for a template scan plan. (coming soon)
 
