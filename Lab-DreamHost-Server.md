@@ -13,6 +13,11 @@ Steps:
 1. Set up a unique subdomain for each person, just so people can't accidentally modify or delete other people's files. For Alon Hafri, it's ah.cognitivestudies.online.
 2. Set up a diff user account for each person (Alon's is alonhafri1). Password is standardly lastname-firstname, but this is not necessary.
 
+-----
+
+Here's an example of where you'd send the participant to (the link they should visit):
+https://ah.cognitivestudies.online/BE/boundary_memory_study_v001.html
+
 You should SFTP for file transfer.
 
 Here are the domain settings:
