@@ -5,13 +5,15 @@ It's at https://www.cognitivestudies.online.
 We have the "Shared Unlimited" plan. As of June 2020, it's $119/year.
 https://www.dreamhost.com/hosting/shared/
 
+-----
+
 https://panel.dreamhost.com/ enter the lab gmail and standard password to access.
 
-We set up a unique subdomain for each person, just so people can't accidentally modify or delete other people's files. For Alon Hafri, it's ah.cognitivestudies.online.
+Steps:
+1. Set up a unique subdomain for each person, just so people can't accidentally modify or delete other people's files. For Alon Hafri, it's ah.cognitivestudies.online.
+2. Set up a diff user account for each person (Alon's is alonhafri1). Password is standardly lastname-firstname, but this is not necessary.
 
-And also a diff user account for each person (Alon's is alonhafri1). Password is standardly lastname-firstname, but this is not necessary.
-
-You can sftp for file transfer.
+You should SFTP for file transfer.
 
 Here are the domain settings:
 Add here: https://panel.dreamhost.com/index.cgi?tree=domain.manage
@@ -31,7 +33,8 @@ You want:
 * Disable FTP
 * You can modify passwords here
 
-You also want to to make an https secure SSL for subdomain. You just request a free "Let's encrypt" certificate for each subdomain (in the Domains > SSL/TLS Certificates sidebar).
-
+You also want to to make an https secure SSL for subdomain. You just request a free "Let's encrypt" certificate for each subdomain (in the Domains > SSL/TLS Certificates sidebar). (It may take a day or two.)
 To sign on:
-`ssh [username]@cognitivestudies.online:/home/[username]` e.g. `ssh alonhafri1@cognitivestudies.online:/home/alonhafri1`
+`ssh [username]@cognitivestudies.online:/home/[username]`
+For example:
+`ssh alonhafri1@cognitivestudies.online:/home/alonhafri1`
