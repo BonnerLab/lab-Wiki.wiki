@@ -12,16 +12,17 @@ Prolific:
 https://www.prolific.co
 
 On top of improved data quality, there are lots of "quality of life" improvements over mturk, such as
-A much simpler interface
-The ability to message anyone who starts your study
-The ability to bonus or approve anyone who starts your study (no more compensation HITs!)
-Lower fees than mturk (unless you used batching, and assuming no currency exchange fees)
-It keeps track of actual pay per hour as participants finish
-The study completion percentage updates more quickly
-A status indicator for each participant (finished, in progress or cancelled)
-An estimate of the size of the eligible participant pool given your qualifications/restrictions
+* A much simpler interface
+* The ability to message anyone who starts your study
+* The ability to bonus or approve anyone who starts your study (no more compensation HITs!)
+* Lower fees than mturk (unless you used batching, and assuming no currency exchange fees)
+* It keeps track of actual pay per hour as participants finish
+* The study completion percentage updates more quickly
+* A status indicator for each participant (finished, in progress or cancelled)
+* An estimate of the size of the eligible participant pool given your qualifications/restrictions
 
 code for getting subject info:
+```
 // object that holds all the data for your experiment
 const data = {};
 // store Prolific info in data
@@ -29,13 +30,15 @@ let urlParams = new URLSearchParams(window.location.search);
 data.prolific_PID = urlParams.get("PROLIFIC_PID");
 data.study_ID = urlParams.get("STUDY_ID");
 data.session_ID = urlParams.get("SESSION_ID");
+```
 
 In Prolific, you redirect subjects to a study-specific website where they can tell Prolific they’ve completed the study.
 
-
+-----
 
 Code for interfacing with Prolific:
 
+```
 <html>
     
 <!--
@@ -161,3 +164,4 @@ function getProlificInfo() {
     return [prolificPID, studyID, sessionID]
 }
 </script>
+```
