@@ -16,7 +16,7 @@ Steps:
 -----
 
 Here's an example of where you'd send the participant to (the link they should visit):
-https://ah.cognitivestudies.online/BE/boundary_memory_study_v001.html
+https://ah.cognitivestudies.online/tilt_shift/boundary_memory_study_v001.html
 
 You should SFTP for file transfer.
 
