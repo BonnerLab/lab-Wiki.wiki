@@ -101,8 +101,6 @@ function countDown () {
   if (finalCountDownClock == 0) {
     // clear countdown
     clearInterval(redirectTimer);
-    // remove event listener (to allow for redirect)
-    window.removeEventListener('beforeunload', eventReturn);
     // redirect
     window.location = urlProlific;
   } else {
