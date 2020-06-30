@@ -21,149 +21,94 @@ On top of improved data quality, there are lots of "quality of life" improvement
 * A status indicator for each participant (finished, in progress or cancelled)
 * An estimate of the size of the eligible participant pool given your qualifications/restrictions
 
-code for getting subject info:
-```
-// object that holds all the data for your experiment
-const data = {};
-// store Prolific info in data
-let urlParams = new URLSearchParams(window.location.search);
-data.prolific_PID = urlParams.get("PROLIFIC_PID");
-data.study_ID = urlParams.get("STUDY_ID");
-data.session_ID = urlParams.get("SESSION_ID");
-```
 
-In Prolific, you redirect subjects to a study-specific website where they can tell Prolific they’ve completed the study.
+
+To successfully interface your study with Prolific, you'll need to do a few things:
+* For Prolific (unlike MTurk), participants complete your study directly from your URL you provide (instead within the MTurk frame/interface)
+* So importantly: You *NEED* to put a URL specific to your study here (I put mine at the top of my script). You'll get this for each study from the Prolific experiment creation page.
+* And you *NEED* to redirect them after the study is over (or at least give them the link explicitly)
+
+Other info:
+* Balance: Make sure there's enough money in our account (top right) before running! If you need more money, message Mick. He'll email the admins to add it.
+* Payment: we must pay $10/hour. Calculate your study time fairly.
+* You can extract the Prolific PID from the URL. But you need to do "Show Advanced" and check the box:
+    * Would you like us to include special parameters such as PARTICIPANT_ID in your study url?
+* To preview your study before publishing, there's a Preview button at the bottom of the Study screen
+* I make mine accessible only by Desktop
+* You can apply prescreening for various things. I do:
+    * Nationality (I do US, but you may want UK too)
+    * Approval rate (I do 85 and up, but the data is so good you really don't need this)
+    * Number of previous submissions (I do 50 and up, but the data is so good you really don't need this)
 
 -----
 
-Code for interfacing with Prolific:
+In the HTML you need a div something like the below:
+```
+<div class="doneTextStyle" id="redirectToProlific">
+  <p>Your browser should automatically redirect you to Prolific's webpage where you will be given a completion code.</p>
+  <p>Redirecting in <span id="countDown"><b></b></span> seconds.</p>
+  <p>If you're not automatically redirected in a few seconds, please click the below link, or copy and paste the address into your web browser:
+  <br>
+  <b><a id="urlProlific" href=""></a></b>
+</div>
+```
+In your javascript:
+```
+////////////////////////////
+////////////////////////////
+// redirect URL for the Prolific study
+
+// will be unique to each study
+var urlProlific = "https://app.prolific.co/submissions/complete?cc=3FD109C6";
+```
+
+How to get the Prolific info from the URL:
+```
+// get prolific info
+function getProlificInfo() {
+  let urlParams = new URLSearchParams(window.location.search);
+  prolificPID = urlParams.get("PROLIFIC_PID");
+  studyID = urlParams.get("STUDY_ID");
+  sessionID = urlParams.get("SESSION_ID");
+  if (prolificPID == null) {
+    prolificPID = 'NO-SUBJ-ID';
+  }
+  return [prolificPID, studyID, sessionID];
+}
+```
+
+General Prolific redirect functions. You want these in your javascript:
 
 ```
-<html>
-    
-<!--
-    To redirect subjects back to Prolific once they’re done with the study:
-​
-    At the end of your html code, have something like this:
--->
-​
-    <div id="doneText">
-        <p>All done! Thank you!<br><br>Your browser should automatically redirect you to Prolific's webpage where you will be given a completion code. 
-​
-        <!--Here you can display a countdown before subjects are automatically redirected back to Prolific. You don't need this, but it's nice :) -->
-        Redirecting in <span id = countDown><b></b></span> seconds. 
-            
-​
-        If you're not automatically redirected in a few seconds, please copy and paste this address on your web browser: 
-        
-        <!--here you will insert with javascript the URL provided by Prolific-->
-        <b><span id = urlProlific></span></b> 
-​
-        </p>
-    </div>
-    
-</html>
-​
-<!--In your javascript code, have something like this. First, add the url provided by Prolific every time you set up a new study. It’s study-specific, and although I’m not sure what subjects need to do after they click on it, it’s basically the equivalent of “submitting the HIT” in mTurk. (In other words, they tell Prolific that they’ve finished the study so that they can get paid):-->
-​
-<script>
-​
-    var urlProlific = "https://app.prolific.co/submissions/complete?cc=417060E0"; // this is the URL they gave me for my study, definitely do not use *this* url  
-    var finalCountDownClock = 5; //starts the countdown clock at 5 seconds        
-    
-    //after subjects finish all their trials, bring up #doneText. This is how I do it but of course there’s room for variation. When they finish, I call the doneExperiment() function.
-​
-    function doneExperiment() {		
-        
-        $('#main').hide(); // hides the div with the experimental trials	    
-        
-        var expData = [trials, expInfo]; // creates an array with the trials and some other information I collected about the experiment (e.g. their browser, screen size, time they took to do the experiment, etc.)
-        
-        $.post("log_trials_prolific.py", {
-            prolificPID: expInfo.prolificPID,			
-            expData: JSON.stringify(expData)
-        });  // This is Pat’s way. These lines of code executes the .py file that saves the data to the server. Note that the .py file has to be on the server too and the folder where the data is saved to has to have writing and execute privileges (755 permission). 
-                
-        $('#urlProlific').text(urlProlific); // add’s the URL website to the #doneText div so that they can copy and paste it in their browser just in case the automatic redirection fails
-        $('#countDown').text((finalCountDownClock).toString()); // start the countdown clock
-        $('#doneText').show(); // actually present the text
-        
-        redirectTimer = setInterval(countDown, 1000); // calls the function that starts a countdown to let subjects know they are going to be redirected back to Prolific to their completion page
-    }
-​
-    function countDown () {
-                
-        finalCountDownClock--;
-        
-        if (finalCountDownClock == 0) {
-            clearInterval(redirectTimer); // it stops the countdown when it hits 0
-            window.location = urlProlific; // redirects the participant to Prolific’s page. If you don't think you need to have a landing page or a countdown, this is literally the only thing you need to run after saving your data. 
-        } else {   
-            $('#countDown').text((finalCountDownClock).toString());            
-        }
-</script>
-​
-<!--Something we do in mTurk and I think it's worth keep doing, is to save the Participant's ID. Prolific allows you to also save the study_ID and a subject-specific session ID. You have to activate this on the setup page of your study (it's pretty obvious, maybe under an advance tab, so hard to miss, but it's not activated by default. Here's a function you have to run at some point that allows you to save Participant ID, Study ID and Session ID into a variable that you'd need to then make sure is part of what's saved with the .py script. I wrote it too quickly and I'm sure y'all can make it more elegant, but this one works. This is the format of the URL that participants are direct too from Prolific: the address before the question mark is the one I provided for a particular study, and the rest it's automatically added by them if you activate the feature (this is the template, real info from the participant would be populated when you run the actual study): https://www.jm.perceptionresearch.org/absences/absences_object_advantage_v0.9_prolific.html?PROLIFIC_PID=%7B%7B%PROLIFIC_PID%%7D%7D&STUDY_ID=%7B%7B%STUDY_ID%%7D%7D&SESSION_ID=%7B%7B%SESSION_ID%%7D%7D
-​
-The function parses this info and returns it in three variables when called. -->
-​
-<script>
-function getProlificInfo() {
-    var paramstr = window.location.search.substring(1);
-    var parampairs = paramstr.split("&");
-    var prolificPID;		
-    var studyID;		
-    var sessionID;		
-    var pair = []
-    for (i in parampairs) {
-        pair[i] = parampairs[i].split("=");
-    }
-    
-    try {       
-​
-        if (pair[0][0] == "PROLIFIC_PID") {
-            prolificPID = pair[0][1];
-        } else {
-            prolificPID = "prolificPID_NULL";    
-        }
-        
-    } catch(e){
-        
-        prolificPID = "prolificPID_NULL";
-        
-    }
-    
-    try {       
-​
-        if (pair[1][0] == "STUDY_ID") {
-            studyID = pair[1][1];
-        } else {
-            studyID = "studyID_NULL";
-        }
-        
-    } catch(e){
-        
-        studyID = "studyID_NULL";
-        
-    }
-    
-    try {       
-​
-        if (pair[2][0] == "SESSION_ID") {
-            sessionID = pair[2][1];
-        } else {
-            sessionID = "sessionID_NULL";
-        }
-        
-    } catch(e){
-        
-        sessionID = "sessionID_NULL";
-        
-    }                                   
-​
-    return [prolificPID, studyID, sessionID]
+var finalCountDownClock = 3;
+
+function redirectToProlific() {
+  // set url
+  $('#urlProlific').text(urlProlific);
+  $('#urlProlific').attr("href", urlProlific);
+  // hide
+  $('#submitText').hide();
+  // show
+  $('#redirectToProlific').show();
+  // countdown
+  $('#countDown').text((finalCountDownClock).toString());
+  redirectTimer = setInterval(countDown, 1000);
 }
-</script>
+
+// prolific redirect countdown
+function countDown () {
+  finalCountDownClock--;
+  if (finalCountDownClock == 0) {
+    // clear countdown
+    clearInterval(redirectTimer);
+    // remove event listener (to allow for redirect)
+    window.removeEventListener('beforeunload', eventReturn);
+    // redirect
+    window.location = urlProlific;
+  } else {
+    $('#countDown').text((finalCountDownClock).toString());
+  }
+}
 ```
 
 -----
