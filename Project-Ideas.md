@@ -1,5 +1,6 @@
 ***
 # Are mid-level features encoded by visual cortex tuned to semantic dimensions, or to strictly visual properties (e.g. image statistics)
+Idea credit: Mick
 
 ## Overview
 What is the relationship between mid-level feature representations and higher-level semantic properties? The logic for this idea is something like this:
@@ -20,4 +21,33 @@ An auto-encoder (or variational auto-encoder, for having more smooth feature-lik
 3. Add a decoder to reconstruct images.
 4. Train the VAE to learn the weights from layer X to layer Z.
 5. The objective function is to minimize reconstruction error.
+***
+# Saccade version of VVGQN (or just GQN)
+Idea credit: Eric
+
+## Overview
+Input is 
+1. A sequence of fovealy-dilated images (higher resolution where fovea is, with resolution dropping off as distance from the fovea increases)
+2. A sequence of heat maps over the field of view specifying where foveal attention is currently directed
+
+Output is
+1. A vector/tensor that represents the current content of the image (mainly coarse features, such as textures/object identities and their locations)
+
+Trained by
+1. Minimizing prediction loss over future saccades given the model output
+
+To be able to solve this task, the model would need to represent features and their locations across the image. The more precisely it can do this, the more precisely it represents the visual scene. Chances are that for a large field of view and a small fovea, what ends up being optimal to represent is a map of feature statistics and object identities such that things in the periphery are approximated. This can potentially be a good representation of texture and layout/scene statistics.
+
+We might also be able to modulate how much it learns abstract features such as texture vs. precise detail by varying the objective function. The objective function can, for instance, minimize the full reconstruction loss (optimized for detail). Alternatively, it can minimize some higher-level feature loss such as reconstruction of a layer from a pre-trained neural network, or it can minimize some feature statistics prediction error (optimized for abstraction).
+
+## Experiments
+Does it exhibit typical behavioural and neural data associated with human peripheral/focal vision? For instance, does it’s representation have visual crowding in the periphery, where local regions are primarily represented as textures or abstract concepts (e.g. buildings, without specifying details about those buildings).
+
+## Datasets
+Cityscapes might be a great dataset for this.
+The images are high resolution, so we could fovealy dilate them.
+The object content and textures are complex, but very limited. Streets, buildings, people, skies, etc.
+There is a clear spatial pattern where streets are in the centre, buildings are on the sides, and the sky is on top. This could make it easier for the model to learn priors about what kind of content is likely to be at different spatial locations, and these priors could interact with the likelihood in interesting ways that mirror human behaviour. For instance, if we put a giraffe in the periphery, both the model and people might fail to represent it, or might represent it as something more consistent with their priors (e.g. a street light).
+***
+# VAE trained to selectively reconstruct only specific properties
 ***
