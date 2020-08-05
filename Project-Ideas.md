@@ -27,14 +27,14 @@ Idea credit: Eric
 
 ## Overview
 Input is 
-1. A sequence of fovealy-dilated images (higher resolution where fovea is, with resolution dropping off as distance from the fovea increases)
-2. A sequence of heat maps over the field of view specifying where foveal attention is currently directed
+- A sequence of fovealy-dilated images (higher resolution where fovea is, with resolution dropping off as distance from the fovea increases)
+- A sequence of heat maps over the field of view specifying where foveal attention is currently directed
 
 Output is
-1. A vector/tensor that represents the current content of the image (mainly coarse features, such as textures/object identities and their locations)
+- A vector/tensor that represents the current content of the image (mainly coarse features, such as textures/object identities and their locations)
 
 Trained by
-1. Minimizing prediction loss over future saccades given the model output
+- Minimizing prediction loss over future saccades given the model output
 
 To be able to solve this task, the model would need to represent features and their locations across the image. The more precisely it can do this, the more precisely it represents the visual scene. Chances are that for a large field of view and a small fovea, what ends up being optimal to represent is a map of feature statistics and object identities such that things in the periphery are approximated. This can potentially be a good representation of texture and layout/scene statistics.
 
@@ -50,4 +50,17 @@ The object content and textures are complex, but very limited. Streets, building
 There is a clear spatial pattern where streets are in the centre, buildings are on the sides, and the sky is on top. This could make it easier for the model to learn priors about what kind of content is likely to be at different spatial locations, and these priors could interact with the likelihood in interesting ways that mirror human behaviour. For instance, if we put a giraffe in the periphery, both the model and people might fail to represent it, or might represent it as something more consistent with their priors (e.g. a street light).
 ***
 # VAE trained to selectively reconstruct only specific properties
+***
+# Collecting behavioural pathfinding data
+Idea credit: Eric
+
+## Overview
+How do we map the hard and soft boundaries of the environment, and then how do we subsequently use this environment map to find good paths towards our goals? Extension of Emalie’s MTurk experiment where subjects are being asked to give a binary answer about which terrain is easier to walk across. We can create game environments in Unity that vary across features we think are important for navigability. Add different terrain heights, difficult terrain regions, easy terrain regions, areas with lakes or rocks, etc. We then tell people to navigate to a goal in the distance and the game records the path that they took. It’s similar to Mick’s path annotations heatmap, but we can actually put people in larger environments where they have first-person perspective and can also discover new obstacles during navigation (e.g. when they get past a large occluder). We can deploy this on MTurk through an external link, and Unity games are very easy to deploy to web. We can eventually make models that try to capture the heuristic pathfinding algorithms people use and how they represent the environment with respect to navigability.
+
+## Action items
+- Decide which aspects of navigation we want to explore (e.g. materials, terrain roughness, etc.).
+- Make the Unity environments by hand, or make algorithms to automatically generate Unity environments according to certain statistics like average terrain roughness.
+- Code other parts of the Unity game, like how the person can navigate and how their paths are stored.
+- Deploy an MTurk experiment.
+- Write algorithms or train models to try and capture how people navigate.
 ***
