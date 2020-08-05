@@ -22,6 +22,23 @@ An auto-encoder (or variational auto-encoder, for having more smooth feature-lik
 4. Train the VAE to learn the weights from layer X to layer Z.
 5. The objective function is to minimize reconstruction error.
 ***
+# GQN as a model of human scene representation and it's dynamics
+Idea credit: Eric
+
+## Overview
+Generative-Query-Networks (GQNs) are trained to predict future observations about an environment given past observations. This is an unsupervised training objective that can yield a schematic representation of environments, and therefore might have relevance for how the human brain represents scenes. If we compared the model to human fMRI data, here are the main findings we might expect to see based on properties of the GQN and its training objective, if it is indeed a good model of human scene ROIs:
+1. Human scene representations become gradually more stable during exploration
+2. When stable, human scene representations are independent of viewpoint
+3. Human scene representations contain similar information to GQN representations
+4. The dynamics of human scene representations during exploration through multiple environments mirror the dynamics of a GQN that resets at a bayesian surprise threshold
+5. The dynamics should serve as a plausible mechanism for write-to-memory signals and boundary event encoding
+6. Units in the representation network and final representation may have analogs in the human brain (e.g. place cells, grid cells, head direction cells, boundary cells, object cells)
+
+## Current status
+- A GQN model has successfully been trained on a simple dataset of Blender rooms with varying floor plans and surface colors. Reach out to Eric Elmoznino for more details and to obtain the model
+- A more biologically-plausible model of human scene representation which uses a sequence of vestibular input as opposed to ground truth location/head-direction inputs has been explored with (Visuo-Vestibular GQN), but has yet to be successfully trained. More investigation is needed to get this model to work. Contact Eric Elmoznino to get his training code for this model if you want to try and get it to work.
+- A Unity game that allows players to navigate in the same types of environments the GQN was trained on and outputs their exploration paths has been built, and could be used in an fMRI experiment with minimal additions. Contact Eric Elmoznino to get the code for this game, as well as an explanation of what's left to be done.
+***
 # Saccade version of VVGQN (or just GQN)
 Idea credit: Eric
 
