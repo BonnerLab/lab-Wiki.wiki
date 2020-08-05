@@ -66,7 +66,34 @@ The images are high resolution, so we could fovealy dilate them.
 The object content and textures are complex, but very limited. Streets, buildings, people, skies, etc.
 There is a clear spatial pattern where streets are in the centre, buildings are on the sides, and the sky is on top. This could make it easier for the model to learn priors about what kind of content is likely to be at different spatial locations, and these priors could interact with the likelihood in interesting ways that mirror human behaviour. For instance, if we put a giraffe in the periphery, both the model and people might fail to represent it, or might represent it as something more consistent with their priors (e.g. a street light).
 ***
-# VAE trained to selectively reconstruct only specific properties
+# Probing for scene information by stripping away features
+Idea credit: Eric
+
+## Overview
+To rigorously test what information is encoded in a brain region, we can design models that take in the whole image as input but enforce that they only encode certain aspects of it. This is a novel approach where we don’t just take deep learning models pre-trained on unrelated tasks such as classification, but rather train the models to encode only specific pieces of information in a theoretically driven way. The goal is to design the training task, dataset, and architecture such that the model representation should contain the same information that a theory predicts is relevant to a brain function/region.
+
+For instance, to test what information is encoded in the OPA, we can train an variational auto-encoder (VAE) that takes an input image and then generates certain properties. Here are a few examples:
+- The entire image (all information)
+- The image with a specific constant texture for all surfaces (no texture information or privileged surface identity information such as floor vs. wall)
+- The image with specific textures depending on the surface identity (no texture, but privileged surface identity such as floor vs. wall)
+- The image without the objects
+- The image with a constant lighting source
+- A summary texture representation (no scene structure)
+
+## Framework for testing theories about representations
+This method allows us to test specific theories about brain regions. If we think that the OPA represents scene structure, then we should see that the texture-invariant model explains just as much variance in fMRI as the texture-dependent model.
+
+Rough theories can be formed through fMRI experiments (e.g. OPA represents scene structure), but it is difficult to figure out the nuance just through fMRI data. For instance, how are the representations computed, or what specific features are necessary to compute it (e.g. maybe texture is actually used to represent scene structure in some way). Using a model where we have fine-grained control over the information in the representation, we can find the minimal information necessary to explain fMRI data and then probe the model further to understand the nature of these representations.
+
+## Ensuring model representations do not contain information about a feature
+If we train an auto-encoder to regenerate frames with a constant texture scheme, how can we still be certain that the original texture information is not in the model representation? Perhaps the information is there, but is just not being used by the decoder?
+
+We can address this problem in a few ways. One is to inspect the model’s representations after training. We can freeze the encoder, and then train a new decoder to generate the original images with all the original textures from the frozen encoder’s output. If the decoder is not able to do this, that must be because the texture information is not present in the encoder’s representation.
+
+If we find that the decoder is able to recover the original texture, however, we must address this issue during training. We need to train the model in a way that discourages it from representing information that is irrelevant to the task. One simple way is to make the encoding vector smaller so that less information can be contained in it. By doing this, information irrelevant to the task will come with a penalty. Another way is to train a model that takes in the representation and predicts something that requires the original texture information from it. This can be the entire original image, or something less extreme such as a classification that necessitates the texture information. We essentially want to have a secondary objective that penalizes encoder representations that permit this other model to do a good job. It is also important to note that ideally the other model’s task should not be dependent on any information that we do want the encoder to represent, otherwise there would be a conflict and learning would be less stable. It might be a good idea to revisit FaderNetwork which had some related ideas.
+
+## Egocentric vs. allocentric representations
+We can investigate if a model has egocentric vs. allocentric representations by training something like an auto-encoder and comparing it to a GQN.
 ***
 # Collecting behavioural pathfinding data
 Idea credit: Eric
@@ -80,4 +107,19 @@ How do we map the hard and soft boundaries of the environment, and then how do w
 - Code other parts of the Unity game, like how the person can navigate and how their paths are stored.
 - Deploy an MTurk experiment.
 - Write algorithms or train models to try and capture how people navigate.
+***
+# Statistics for joint vs. independent distribution of texture statistics
+Idea credit: Eric
+
+Investigate the mechanisms of ensemble perception, which posits that we represent ensembles such as textures by their summary statistics. Specifically, given certain low-level features that go into texture representation, are the summary statistics for these textures relative to a) the joint distribution of all the low-level features or b) the distributions of each of the low-level features independently?
+
+For instance, for the low-level features of:
+- Colour
+- Speed
+
+People are able to say, for a bunch of circles of 2 different colours and speeds, what the average speed is. But, if the 2 different colours have different means, are they able to accurately give the mean of each colour group independently? 
+
+Can compare the case where the two colours have different speed distributions to the control case where they have the same speed distribution.
+
+Can also ask how the number of elements in the ensemble affects the performance. Perhaps the larger the number of elements, the more the ensemble, and the less joint statistics are perceivable. This would indicate that ensemble perception has more independent distribution statistics, and perhaps the joint ability is coming from some remaining single element perception using working memory.
 ***
