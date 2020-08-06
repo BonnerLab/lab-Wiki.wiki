@@ -1,3 +1,8 @@
+**
+# Combining ideas from topographic wiring cost minimization and recurrent connections in ANN to see how representations are effected
+Idea credit: Eric
+
+The paper "Topographic deep artificial neural networks reproduce the hallmarks of the primate inferior temporal cortex face processing networks" explored the idea of giving fully-connected layers in ANNs a spatial topography and adding an additional training objective to minimize wiring cost. However, we were dissapointed with their loss function, which just discouraged the correlation of neurons as a function of increasing spatial distance, since this was guaranteed to yield clusters of similarly-tuned neurons.
 ***
 # Are mid-level features encoded by visual cortex tuned to semantic dimensions, or to strictly visual properties (e.g. image statistics)
 Idea credit: Mick
