@@ -8,6 +8,9 @@ PyTorch is an easy-to-use deep learning framework for Python. Here are instructi
 5. Switch to the branch used for the lab tutorial `git fetch & git checkout lab_workshop`
 6. Read the project instructions in the README.md for the rest https://github.com/BonnerLab/PyTorch_Tutorial/tree/lab_workshop
 ***
+# Object2Vec Encoder training/inference with PyTorch code by Eric Elmoznino
+Train fMRI encoders on the Object2Vec dataset using Python and PyTorch. See the project here https://github.com/BonnerLab/object2vec_encoder_python
+***
 # Beta-VAE training and fMRI analysis code by Eric Elmoznino
 Variational-Auto-Encoders (VAEs) are useful for extracting latent dimensions of data in an unsupervised way by leveraging a reconstruction task and variational objective. Beta-VAEs add an additional parameter to the training objective in order to encourage the latent dimensions to be disentangled, such that they represent individual concepts and are more interpretable. Eric has made a repository for training such Beta-VAEs on arbitrary datasets (e.g. a folder of images) and comparing the representations learned by the trained model to those encoded by fMRI voxels. See the project here https://github.com/BonnerLab/bvae_reconstruction_fmri
 ***
