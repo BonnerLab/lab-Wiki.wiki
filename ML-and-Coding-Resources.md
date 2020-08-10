@@ -15,5 +15,5 @@ Variational-Auto-Encoders (VAEs) are useful for extracting latent dimensions of 
 Eric has written a repository that can procedurally generate specifications for simple room environments in order to create large synthetic datasets. The room specifications can vary according to floor plan, surface texture, object placement, and lighting. The repository also contains code to automatically build  these scenes in Blender and render images from them at specified viewpoints. Most of the code should be easy to understand and easy to extend for your specific purposes. See the project here https://github.com/EricElmoznino/scene_generator
 ***
 # GAN stimulus generation by Eric Elmoznino
-Code to visualize stimuli that would produce a target response in some computational model (e.g. encoder fit to fMRI voxels), constrained to a natural image manifold specified by a GAN. See the project here https://github.com/EricElmoznino/gan_stimulus_generation
+Code to visualize stimuli that would produce a target response in some computational model (e.g. encoder fit to fMRI voxels), constrained to a natural image manifold specified by a GAN. See the project here https://github.com/BonnerLab/gan_stimulus_generation
 ***
