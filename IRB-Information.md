@@ -1,6 +1,6 @@
 **IRB Documents**
 
-Please refer to the IRB protocols on eHIRB and eIRB-JHMI to obtained the most up-to-date IRB-approved documents (i.e., consent & screening forms, flyers, email templates, etc).Here are the links: click [here](https://ehirb.jhu.edu/) for the **Homewood IRB** and [here](https://e-irb.jhmi.edu/) for the **JHMI IRB**
+Please refer to the IRB protocols on eHIRB and eIRB-JHMI to obtained the most up-to-date IRB-approved documents (i.e., consent & screening forms, flyers, email templates, etc). Here are the links: [Homewood IRB](https://ehirb.jhu.edu/) and [JHMI IRB](https://e-irb.jhmi.edu/)
 
 Click the "Approved" tab to view the Bonner Lab protocols (Homewood: HIRB00009822, JHMI: IRB00224972) & corresponding amendments.
 
